@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>កម្មវិធីតេស្តសមត្ថភាពគណិតវិទ្យា - ចាន់ សុខហេង</title>
+    <link href="https://fonts.googleapis.com/css2?family=Khmer+OS+Moul+Light&family=Khmer+OS+Freehand&family=Khmer+OS+Battambang&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #8A6D3B;
+            --luxury-black: #0a0a0a;
+            --white: #ffffff;
+        }
+
+        body {
+            background: var(--luxury-black);
+            color: var(--white);
+            font-family: 'Khmer OS Battambang', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: rgba(20, 20, 20, 0.95);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+            text-align: center;
+            position: relative;
+        }
+
+        h1, h2 {
+            font-family: 'Khmer OS Moul Light', serif;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .gold-text { color: var(--gold); }
+
+        input, select {
+            width: 80%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #1a1a1a;
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--dark-gold), var(--gold));
+            color: black;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+            margin-top: 20px;
+            font-family: 'Khmer OS Moul Light';
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--gold);
+        }
+
+        .level-badge {
+            background: var(--gold);
+            color: black;
+            padding: 5px 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .question-box {
+            font-size: 22px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .option {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--dark-gold);
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .option:hover {
+            background: var(--gold);
+            color: black;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            border-top: 1px solid var(--dark-gold);
+            padding-top: 10px;
+        }
+
+        #certificate-wrap {
+            display: none;
+            background: white;
+            color: black;
+            padding: 40px;
+            border: 15px double var(--gold);
+            background-image: url('https://www.transparenttextures.com/patterns/pinstripe.png');
+            position: relative;
+        }
+
+        .cert-header { font-family: 'Khmer OS Moul Light'; font-size: 24px; color: #8A6D3B; }
+        .cert-body { margin: 20px 0; font-size: 18px; }
+        .cert-footer { margin-top: 40px; text-align: right; font-family: 'Khmer OS Moul Light'; }
+
+        /* Hidden elements */
+        #quiz-screen, #result-screen { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-container">
+        <!-- Screen 1: Registration -->
+        <div id="reg-screen">
+            <h1>សមាមាត្រ</h1>
+            <p class="gold-text">សូមបំពេញព័ត៌មានខាងក្រោមដើម្បីចាប់ផ្តើម</p>
+            <input type="text" id="stuName" placeholder="ឈ្មោះសិស្ស">
+            <select id="stuGender">
+                <option value="ប្រុស">ភេទ៖ ប្រុស</option>
+                <option value="ស្រី">ភេទ៖ ស្រី</option>
+            </select>
+            <input type="text" id="stuGrade" placeholder="សិស្សថ្នាក់ទី (ឧទាហរណ៍៖ ៩)">
+            <select id="stuProvince">
+                <option value="">ជ្រើសរើសខេត្ត</option>
+                <script>
+                    const provinces = ["ភ្នំពេញ", "កណ្តាល", "សៀមរាប", "ព្រះសីហនុ", "បាត់ដំបង", "កំពង់ចាម", "កំពង់ធំ", "កំពង់ស្ពឺ", "កំពង់ឆ្នាំង", "កំពត", "កែប", "កោះកុង", "ក្រចេះ", "មណ្ឌលគីរី", "រតនគីរី", "ព្រះវិហារ", "ព្រៃវែង", "ពោធិ៍សាត់", "បណ្តាយមានជ័យ", "ប៉ៃលិន", "ស្វាយរៀង", "ស្ទឹងត្រែង", "តាកែវ", "ឧត្តរមានជ័យ", "ត្បូងឃ្មុំ"];
+                    provinces.forEach(p => document.write(`<option value="${p}">${p}</option>`));
+                </script>
+            </select>
+            <input type="text" id="stuSchool" placeholder="មកពីសាលា (វិទ្យាល័យ/អនុវិទ្យាល័យ)">
+            <br>
+            <button class="btn" onclick="startQuiz()">ចាប់ផ្តើមការប្រកួត</button>
+            <div class="footer">រៀបរៀងដោយ៖ <b>ចាន់ សុខហេង</b></div>
+        </div>
+
+        <!-- Screen 2: Quiz -->
+        <div id="quiz-screen">
+            <div id="level-badge" class="level-badge">កម្រិតទី ១</div>
+            <div class="question-box" id="question">តើ 4/6 សម្រួលបានប៉ុន្មាន?</div>
+            <div class="options-grid" id="options">
+                <!-- Options will be here -->
+            </div>
+            <div id="progress" style="margin-top: 20px; color: var(--gold);">លំហាត់ទី 1/50</div>
+            <div class="footer">រៀបរៀងដោយ៖ <b>ចាន់ សុខហេង</b></div>
+        </div>
+
+        <!-- Screen 3: Results / Certificate -->
+        <div id="result-screen">
+            <div id="certificate-wrap">
+                <div class="cert-header">វិញ្ញាបនបត្របញ្ជាក់ការសិក្សា</div>
+                <div class="cert-body">
+                    សូមបញ្ជាក់ថា៖ <b id="resName" class="gold-text"></b> ភេទ៖ <b id="resGender"></b><br>
+                    មកពីសាលា៖ <b id="resSchool"></b> ក្រុង/ខេត្ត៖ <b id="resProvince"></b><br>
+                    បានបញ្ចប់ការតេស្ត <b>"សមាមាត្រ និងភាគរយ"</b> ដោយជោគជ័យ<br>
+                    ទទួលបានពិន្ទុ៖ <h2 id="resScore" style="margin: 10px 0;">0 / 50</h2>
+                </div>
+                <div class="cert-footer">
+                    ធ្វើនៅថ្ងៃទី ១៥ មិថុនា ២០២៦<br>
+                    អ្នករៀបរៀង៖ ចាន់ សុខហេង
+                </div>
+            </div>
+            <button class="btn" onclick="downloadCert()">ទាញយករូបភាព</button>
+            <button class="btn" style="background: grey; color: white;" onclick="location.reload()">លេងឡើងវិញ</button>
+            <div class="footer">រៀបរៀងដោយ៖ <b>ចាន់ សុខហេង</b></div>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestion = 0;
+        let score = 0;
+        let studentInfo = {};
+
+        // 5 Levels, 10 Questions each = 50 total
+        const questions = [
+            // Level 1: Simplification (10)
+            {q: "សម្រួលប្រភាគ 4/6", a: "2/3", o: ["1/2", "3/4", "2/5"]},
+            {q: "សម្រួលប្រភាគ 9/18", a: "1/2", o: ["1/3", "2/3", "1/9"]},
+            {q: "សម្រួលប្រភាគ 15/20", a: "3/4", o: ["1/4", "3/5", "2/3"]},
+            {q: "សម្រួលប្រភាគ 12/15", a: "4/5", o: ["2/3", "3/4", "1/2"]},
+            {q: "រកតម្លៃ x ក្នុង x/4 = 9/12", a: "3", o: ["2", "4", "6"]},
+            {q: "រកតម្លៃ y ក្នុង 5/y = 10/16", a: "8", o: ["4", "6", "10"]},
+            {q: "សម្រួលប្រភាគ 25/35", a: "5/7", o: ["5/6", "4/7", "3/5"]},
+            {q: "រកតម្លៃ a ក្នុង 15/21 = a/7", a: "5", o: ["3", "7", "10"]},
+            {q: "សម្រួលប្រភាគ 18/24", a: "3/4", o: ["2/3", "1/2", "5/6"]},
+            {q: "សម្រួលប្រភាគ 10/30", a: "1/3", o: ["1/2", "1/4", "1/10"]},
+
+            // Level 2: Equations (10)
+            {q: "រក x: x/5 = 4", a: "20", o: ["10", "15", "9"]},
+            {q: "រក y: 3 = 12/y", a: "4", o: ["36", "3", "6"]},
+            {q: "រក n: 7 = n/3", a: "21", o: ["10", "14", "7"]},
+            {q: "រក x: 2x/3 = 8/6", a: "2", o: ["3", "4", "6"]},
+            {q: "រក r: r/15 = 2/5", a: "6", o: ["10", "4", "8"]},
+            {q: "រក p: 100/p = 20/4", a: "20", o: ["5", "25", "10"]},
+            {q: "រក z: 7/3 = z/18", a: "42", o: ["21", "14", "36"]},
+            {q: "រក k: 45/k = 9/5", a: "25", o: ["15", "20", "30"]},
+            {q: "រក m: 8/m = 32/20", a: "5", o: ["4", "6", "10"]},
+            {q: "រក h: 2h/7 = 4", a: "14", o: ["7", "28", "2"]},
+
+            // Level 3: Proportions/Percentages (10)
+            {q: "បកប្រែ 1/2 ជាភាគរយ", a: "50%", o: ["20%", "25%", "100%"]},
+            {q: "បកប្រែ 0.25 ជាភាគរយ", a: "25%", o: ["2.5%", "50%", "75%"]},
+            {q: "សិស្សស្រី ២៤ នាក់ក្នុងចំណោម ៤០ នាក់។ តើស្មើប៉ុន្មាន %?", a: "60%", o: ["50%", "40%", "70%"]},
+            {q: "រក ៥% នៃ ៥០០", a: "25", o: ["5", "50", "2.5"]},
+            {q: "បញ្ចុះតម្លៃ ១៥% លើ ១២០$។ តើចុះបានប៉ុន្មាន $?", a: "18$", o: ["15$", "20$", "12$"]},
+            {q: "រកតម្លៃដើម បើ ១៥% ស្មើនឹង ៤៥$", a: "300$", o: ["150$", "200$", "400$"]},
+            {q: "សិស្ស ៨០% ជាប់ ស្មើ ១៦០ នាក់។ តើសិស្សសរុបមានប៉ុន្មាន?", a: "200 នាក់", o: ["180 នាក់", "220 នាក់", "250 នាក់"]},
+            {q: "រក ភាគរយផ្លែស្វាយទុំ ១៥ ផ្លែ ក្នុងចំណោម ៥០ ផ្លែ", a: "30%", o: ["20%", "15%", "25%"]},
+            {q: "រកប្រាក់សន្សំ ២០% នៃ ៤៥០$", a: "90$", o: ["80$", "100$", "45$"]},
+            {q: "រក ០.៨៧៥ ជាប្រភាគ", a: "7/8", o: ["3/8", "5/8", "1/8"]},
+
+            // Level 4: Growth & Decay Word Problems (10)
+            {q: "មាសឡើងថ្លៃពី ២៥០០$ ទៅ ២៨០០$។ រកភាគរយកំណើន", a: "12%", o: ["10%", "15%", "8%"]},
+            {q: "ទឹកថយពី ២០០លីត្រ មក ១៦០លីត្រ។ រកភាគរយតំហយ", a: "20%", o: ["25%", "40%", "10%"]},
+            {q: "សាំងឡើងពី ៤០០០៛ ទៅ ៤៦០០៛។ រកភាគរយកំណើន", a: "15%", o: ["10%", "12%", "20%"]},
+            {q: "ទំនិញ ៨០$ ចុះមក ៦០$។ រកភាគរយតំហយ", a: "25%", o: ["20%", "30%", "15%"]},
+            {q: "ប្រជាជន ១២៥០នាក់ កើន ៨%។ តើឆ្នាំនេះមានប៉ុន្មាននាក់?", a: "1350 នាក់", o: ["1300 នាក់", "1400 នាក់", "1358 នាក់"]},
+            {q: "ទិញ ៥០$ លក់ចំណេញ ៣០% រួចចុះ ១០% វិញ។ តើលក់តម្លៃប៉ុន្មាន?", a: "58.5$", o: ["60$", "55$", "59$"]},
+            {q: "ភាគហ៊ុន ១២$ ធ្លាក់ចុះ ២០%។ តើតម្លៃថ្មីប៉ុន្មាន?", a: "9.6$", o: ["10$", "9.2$", "8.4$"]},
+            {q: "រកភាគរយសរុប បើស្រីកើន ១៥% និងប្រុសថយ ១០% (សរុបកើន)", a: "1.84%", o: ["5%", "2%", "1%"]},
+            {q: "១៥០$ ដូរបាន ៦១៥០០០៛។ រកប្រាក់ដុល្លារសម្រាប់ ១០២៥០០០៛", a: "250$", o: ["200$", "300$", "220$"]},
+            {q: "ឡានបើក ១២០គម ស៊ីសាំង ៨លីត្រ។ បើ ៤៥០គម អស់ប៉ុន្មាន?", a: "30 លីត្រ", o: ["25 លីត្រ", "35 លីត្រ", "40 លីត្រ"]},
+
+            // Level 5: Compound Interest / High Level (10)
+            {q: "ផ្ញើ ២០០០$ ការប្រាក់ ៥% ក្នុង១ឆ្នាំ។ ២ឆ្នាំក្រោយបានប៉ុន្មាន?", a: "2205$", o: ["2200$", "2100$", "2305$"]},
+            {q: "ខ្ចី ៥០០០$ ការប្រាក់ ៨% សមាស។ ៣ឆ្នាំក្រោយ ត្រូវបង់ការប្រាក់ប៉ុន្មាន?", a: "1298.5$", o: ["1200$", "1300$", "1500$"]},
+            {q: "វិនិយោគ ១០០០០$ កំណើន ១០%។ រកចំណេញរវាងឆ្នាំទី១ និងឆ្នាំទី២", a: "1100$", o: ["1000$", "2100$", "1200$"]},
+            {q: "សន្សំ ១០០០$ ការប្រាក់ ៦%។ រយៈពេល ១៨ខែ (១.៥ឆ្នាំ) បានប៉ុន្មាន?", a: "1091.3$", o: ["1090$", "1095$", "1100$"]},
+            {q: "ទិញទូរស័ព្ទ ៨០០$ បង់រំលស់ការប្រាក់ ១% ក្នុង១ខែ។ ៦ខែក្រោយអស់ប៉ុន្មាន?", a: "849.22$", o: ["848$", "850$", "860$"]},
+            {q: "ដីកើន ២៥% រួចថយ ២០% វិញ។ តើតម្លៃប្រែប្រួលដូចម្តេច?", a: "ស្មើដើម", o: ["កើន ៥%", "ថយ ៥%", "កើន ២%"]},
+            {q: "គ្រឿងចក្រ ១២០០០$ ថយតម្លៃ ១០% រាល់ឆ្នាំ។ ៤ឆ្នាំក្រោយសល់ប៉ុន្មាន?", a: "7873.2$", o: ["8000$", "7500$", "9000$"]},
+            {q: "វិក្កយបត្រ ៦៩$ រួមបញ្ចូលពន្ធ ១០% និងសេវា ៥%។ រកតម្លៃដើម", a: "60$", o: ["55$", "58$", "62$"]},
+            {q: "កញ្ញា នារី សន្សំ ១០០០$ ២ឆ្នាំ។ A: 6% សាមញ្ញ, B: 5.5% សមាស។ មួយណាប្រសើរ?", a: "A (1120$)", o: ["B (1113$)", "ដូចគ្នា", "មិនច្បាស់"]},
+            {q: "អតិផរណា ៣% រាល់ឆ្នាំ។ ១០០$ ក្នុងឆ្នាំ២០២៥ នឹងស្មើប៉ុន្មានក្នុងឆ្នាំ២០៣០?", a: "115.9$", o: ["115$", "118$", "120$"]}
+        ];
+
+        function startQuiz() {
+            const name = document.getElementById('stuName').value;
+            const grade = document.getElementById('stuGrade').value;
+            const province = document.getElementById('stuProvince').value;
+            const school = document.getElementById('stuSchool').value;
+
+            if(!name || !grade || !province || !school) {
+                alert("សូមបំពេញព័ត៌មានឱ្យបានគ្រប់គ្រាន់!");
+                return;
+            }
+
+            studentInfo = { name, gender: document.getElementById('stuGender').value, grade, province, school };
+            document.getElementById('reg-screen').style.display = 'none';
+            document.getElementById('quiz-screen').style.display = 'block';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            const level = Math.floor(currentQuestion / 10) + 1;
+            document.getElementById('level-badge').innerText = `កម្រិតទី ${level}`;
+            document.getElementById('question').innerText = q.q;
+            document.getElementById('progress').innerText = `លំហាត់ទី ${currentQuestion + 1} / 50`;
+
+            const opts = [...q.o, q.a].sort(() => Math.random() - 0.5);
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+
+            opts.forEach(opt => {
+                const btn = document.createElement('div');
+                btn.className = 'option';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(opt);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected) {
+            if(selected === questions[currentQuestion].a) {
+                score++;
+            }
+            currentQuestion++;
+            if(currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+            document.getElementById('certificate-wrap').style.display = 'block';
+            
+            document.getElementById('resName').innerText = studentInfo.name;
+            document.getElementById('resGender').innerText = studentInfo.gender;
+            document.getElementById('resSchool').innerText = studentInfo.school;
+            document.getElementById('resProvince').innerText = studentInfo.province;
+            document.getElementById('resScore').innerText = `${score} / 50`;
+        }
+
+        function downloadCert() {
+            const cert = document.getElementById('certificate-wrap');
+            html2canvas(cert).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `វិញ្ញាបនបត្រ_${studentInfo.name}.png`;
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
